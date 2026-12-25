@@ -37,7 +37,7 @@ export function Navbar() {
               width={30}
               height={22}
               className="h-6 w-auto transition-transform duration-300 group-hover:scale-110"
-              priority
+              loading="eager"
             />
             <span className="hidden text-base font-semibold tracking-tight transition-colors sm:inline group-hover:text-accent">
               {site.name}
@@ -47,13 +47,14 @@ export function Navbar() {
         </div>
 
         <div className="hidden flex-1 items-center justify-center md:flex">
-          <nav className="flex items-center gap-1">
+          <nav aria-label="Primary" className="flex items-center gap-1">
             {navTabs.map((item) => {
               const active = pathname === item.href;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
+                  aria-current={active ? "page" : undefined}
                   className={`relative rounded-full px-4 py-2 text-sm font-medium transition-colors ${
                     active
                       ? "text-foreground"
@@ -99,7 +100,10 @@ export function Navbar() {
         </div>
 
         <button
+          type="button"
           aria-label="Toggle menu"
+          aria-expanded={open}
+          aria-controls="mobile-nav"
           onClick={() => setOpen((v) => !v)}
           className="ml-auto flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full border border-border-strong text-foreground transition-colors hover:border-accent/60 md:hidden"
         >
@@ -118,12 +122,16 @@ export function Navbar() {
       </div>
 
       {open && (
-        <div className="mx-auto mt-2 max-w-5xl rounded-3xl border border-border-strong bg-background-elevated/95 px-4 py-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_12px_32px_-12px_rgba(0,0,0,0.65)] backdrop-blur-xl md:hidden">
-          <nav className="flex flex-col gap-1">
+        <div
+          id="mobile-nav"
+          className="mx-auto mt-2 max-w-5xl rounded-3xl border border-border-strong bg-background-elevated/95 px-4 py-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_12px_32px_-12px_rgba(0,0,0,0.65)] backdrop-blur-xl md:hidden"
+        >
+          <nav aria-label="Mobile" className="flex flex-col gap-1">
             {navTabs.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={pathname === item.href ? "page" : undefined}
                 onClick={() => setOpen(false)}
                 className={`flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
                   pathname === item.href

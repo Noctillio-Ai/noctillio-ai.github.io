@@ -4,17 +4,49 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { Button } from "@/components/Button";
 import { ArrowRightIcon, DiscordIcon, GitHubIcon } from "@/components/icons";
 import { projects, site } from "@/lib/site";
+import {
+  ORGANIZATION_ID,
+  SITE_URL,
+  WEBSITE_ID,
+  createBreadcrumbJsonLd,
+  createPageMetadata,
+  serializeJsonLd,
+} from "@/lib/seo";
 
 const title = "Contribute";
 const description =
-  "How to get involved with Noctillio AI: code, ideas, docs, testing, and how to reach the team.";
+  "Contribute to Noctillio AI's open-source deep learning projects, including AutoTimm and NightFlow: ship code, propose tools, improve docs, or join Discord.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title,
   description,
-  alternates: { canonical: "/contribute/" },
-  openGraph: { title, description, url: "/contribute/" },
-  twitter: { title, description },
+  path: "/contribute/",
+  keywords: [
+    "contribute to open source AI",
+    "deep learning open source",
+    "good first issues PyTorch",
+    "Noctillio AI Discord",
+  ],
+});
+
+const contributeJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${SITE_URL}/contribute/#webpage`,
+      url: `${SITE_URL}/contribute/`,
+      name: `${title} · Noctillio AI`,
+      description,
+      inLanguage: "en-US",
+      isPartOf: { "@id": WEBSITE_ID },
+      about: { "@id": ORGANIZATION_ID },
+    },
+    createBreadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "Contribute", path: "/contribute/" },
+    ]),
+  ],
 };
 
 const ways = [
@@ -66,6 +98,10 @@ const steps = [
 export default function ContributePage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(contributeJsonLd) }}
+      />
       <section className="pt-20 pb-16 sm:pt-28">
         <Container>
           <SectionHeading
@@ -85,7 +121,7 @@ export default function ContributePage() {
                 key={w.title}
                 className="card-glow surface-gradient rounded-2xl border border-border p-6"
               >
-                <h3 className="text-base font-semibold text-[color:var(--card-heading)]">{w.title}</h3>
+                <h2 className="text-base font-semibold text-[color:var(--card-heading)]">{w.title}</h2>
                 <p className="mt-2.5 text-sm leading-relaxed text-[color:var(--card-body)]">{w.body}</p>
               </div>
             ))}

@@ -48,7 +48,7 @@ export function Footer() {
           </div>
 
           <div className="grid grid-cols-2 gap-x-6 gap-y-8 md:contents">
-            <div>
+            <nav aria-label="Site">
               <p className="text-xs font-semibold uppercase tracking-wider text-muted-2">
                 Site
               </p>
@@ -61,9 +61,9 @@ export function Footer() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </nav>
 
-            <div>
+            <nav aria-label="Projects">
               <p className="text-xs font-semibold uppercase tracking-wider text-muted-2">
                 Projects
               </p>
@@ -81,7 +81,7 @@ export function Footer() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </nav>
           </div>
         </div>
 

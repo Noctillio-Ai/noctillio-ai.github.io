@@ -1,7 +1,10 @@
 {
+  "id": "/",
   "name": "Noctillio AI",
   "short_name": "Noctillio AI",
   "description": "Open-source deep learning tools for image, video and model training.",
+  "start_url": "/",
+  "scope": "/",
   "icons": [
     {
       "src": "/icon-192.png",

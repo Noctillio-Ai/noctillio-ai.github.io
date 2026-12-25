@@ -5,36 +5,84 @@ import { ProjectCard } from "@/components/ProjectCard";
 import { Button } from "@/components/Button";
 import { ArrowRightIcon } from "@/components/icons";
 import { projects } from "@/lib/site";
+import {
+  ORGANIZATION_ID,
+  SITE_URL,
+  WEBSITE_ID,
+  createBreadcrumbJsonLd,
+  createPageMetadata,
+  serializeJsonLd,
+} from "@/lib/seo";
 
 const title = "Projects";
 const description =
-  "AutoTimm and NightFlow: open-source tools for computer vision training and deep learning experiment management, built by Noctillio AI.";
+  "Explore AutoTimm and NightFlow: open-source PyTorch computer vision training and offline deep learning experiment management tools built by Noctillio AI.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title,
   description,
-  alternates: { canonical: "/projects/" },
-  openGraph: { title, description, url: "/projects/" },
-  twitter: { title, description },
-};
+  path: "/projects/",
+  keywords: [
+    "AutoTimm",
+    "NightFlow",
+    "computer vision framework",
+    "deep learning experiment tracker",
+    "offline MLOps",
+    "GradCAM",
+    "Netron",
+  ],
+});
 
 const projectsJsonLd = {
   "@context": "https://schema.org",
-  "@type": "ItemList",
-  itemListElement: projects.map((project, i) => ({
-    "@type": "ListItem",
-    position: i + 1,
-    item: {
-      "@type": "SoftwareApplication",
-      name: project.name,
-      description: project.description,
-      url: project.liveUrl,
-      codeRepository: project.repoUrl,
-      applicationCategory: "DeveloperApplication",
-      operatingSystem: project.tags.includes("Desktop App") ? "macOS, Linux" : "Cross-platform",
-      isAccessibleForFree: true,
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": `${SITE_URL}/projects/#webpage`,
+      url: `${SITE_URL}/projects/`,
+      name: `${title} · Noctillio AI`,
+      description,
+      inLanguage: "en-US",
+      isPartOf: { "@id": WEBSITE_ID },
+      about: { "@id": ORGANIZATION_ID },
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: projects.map((project, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          item: {
+            "@type": ["SoftwareApplication", "SoftwareSourceCode"],
+            name: project.name,
+            description: project.description,
+            url: project.liveUrl,
+            codeRepository: project.repoUrl,
+            image: `${SITE_URL}${project.banner ?? project.logo}`,
+            applicationCategory: "DeveloperApplication",
+            operatingSystem:
+              project.operatingSystem ??
+              (project.tags.includes("Desktop App")
+                ? "macOS, Linux"
+                : "Cross-platform"),
+            ...(project.programmingLanguage
+              ? { programmingLanguage: project.programmingLanguage }
+              : {}),
+            isAccessibleForFree: true,
+            offers: {
+              "@type": "Offer",
+              price: "0",
+              priceCurrency: "USD",
+            },
+            author: { "@id": ORGANIZATION_ID },
+            publisher: { "@id": ORGANIZATION_ID },
+          },
+        })),
+      },
     },
-  })),
+    createBreadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "Projects", path: "/projects/" },
+    ]),
+  ],
 };
 
 export default function ProjectsPage() {
@@ -42,7 +90,7 @@ export default function ProjectsPage() {
     <section className="py-20 sm:py-28">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectsJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(projectsJsonLd) }}
       />
       <Container>
         <SectionHeading

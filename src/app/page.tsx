@@ -1,13 +1,83 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/Button";
 import { Container } from "@/components/Container";
 import { ArrowRightIcon, GitHubIcon, SparkleIcon } from "@/components/icons";
 import { site } from "@/lib/site";
+import {
+  DEFAULT_OG_IMAGE,
+  DEFAULT_TITLE,
+  ORGANIZATION_ID,
+  SITE_URL,
+  WEBSITE_ID,
+  serializeJsonLd,
+} from "@/lib/seo";
+
+export const metadata: Metadata = {
+  title: {
+    absolute: DEFAULT_TITLE,
+  },
+  description: site.description,
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: DEFAULT_TITLE,
+    description: site.description,
+    url: "/",
+    siteName: site.name,
+    images: [DEFAULT_OG_IMAGE],
+    type: "website",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: DEFAULT_TITLE,
+    description: site.description,
+    images: [DEFAULT_OG_IMAGE.url],
+  },
+};
+
+const homeJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": WEBSITE_ID,
+      name: site.name,
+      alternateName: [site.alternateName, "noctillio-ai.github.io"],
+      url: `${SITE_URL}/`,
+      description: site.description,
+      inLanguage: "en-US",
+      publisher: { "@id": ORGANIZATION_ID },
+    },
+    {
+      "@type": "WebPage",
+      "@id": `${SITE_URL}/#webpage`,
+      url: `${SITE_URL}/`,
+      name: DEFAULT_TITLE,
+      description: site.description,
+      inLanguage: "en-US",
+      isPartOf: { "@id": WEBSITE_ID },
+      about: { "@id": ORGANIZATION_ID },
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/og-image.png`,
+        width: 1200,
+        height: 630,
+      },
+    },
+  ],
+};
 
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(homeJsonLd) }}
+      />
       {/* Hero */}
       <section className="relative overflow-hidden pt-20 pb-20 sm:pt-28 sm:pb-28">
         <Container className="relative z-10">
@@ -25,7 +95,7 @@ export default function Home() {
                 width={140}
                 height={100}
                 className="h-24 w-auto sm:h-28"
-                priority
+                preload
               />
             </div>
 
@@ -81,7 +151,7 @@ export default function Home() {
             },
           ].map((item) => (
             <div key={item.title} className="sm:px-6 first:sm:pl-0 last:sm:pr-0">
-              <h3 className="text-lg font-semibold">{item.title}</h3>
+              <h2 className="text-lg font-semibold">{item.title}</h2>
               <p className="mt-3 text-sm leading-relaxed text-muted">{item.body}</p>
               <Link
                 href={item.href}

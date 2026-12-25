@@ -6,7 +6,7 @@ import { ExternalLinkIcon, GitHubIcon } from "./icons";
 export function ProjectCard({ project, index }: { project: Project; index: number }) {
   const reversed = index % 2 === 1;
   return (
-    <div className="card-glow surface-gradient relative overflow-hidden rounded-3xl border border-border p-8 sm:p-10">
+    <article className="card-glow surface-gradient relative overflow-hidden rounded-3xl border border-border p-8 sm:p-10">
       <div
         className={`grid gap-10 md:grid-cols-2 md:items-stretch ${
           reversed ? "md:[&>*:first-child]:order-2" : ""
@@ -25,7 +25,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
                 />
               </div>
               <div>
-                <h3 className="text-2xl font-semibold tracking-tight text-[color:var(--card-heading)]">{project.name}</h3>
+                <h2 className="text-2xl font-semibold tracking-tight text-[color:var(--card-heading)]">{project.name}</h2>
                 <p className="text-sm font-medium text-[color:var(--card-tagline)]">{project.tagline}</p>
               </div>
             </div>
@@ -85,6 +85,6 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
           </div>
         </div>
       </div>
-    </div>
+    </article>
   );
 }

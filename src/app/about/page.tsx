@@ -3,17 +3,49 @@ import Image from "next/image";
 import { Container } from "@/components/Container";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Button } from "@/components/Button";
+import {
+  ORGANIZATION_ID,
+  SITE_URL,
+  WEBSITE_ID,
+  createBreadcrumbJsonLd,
+  createPageMetadata,
+  serializeJsonLd,
+} from "@/lib/seo";
 
 const title = "About";
 const description =
-  "What Noctillio AI stands for, why it's open source, and why the organization is looking for collaborators.";
+  "Learn what Noctillio AI stands for, why our deep learning tools like AutoTimm and NightFlow are open source, and how we collaborate in the open.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title,
   description,
-  alternates: { canonical: "/about/" },
-  openGraph: { title, description, url: "/about/" },
-  twitter: { title, description },
+  path: "/about/",
+  keywords: [
+    "about Noctillio AI",
+    "open-source AI community",
+    "deep learning mission",
+    "reproducible ML",
+  ],
+});
+
+const aboutJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "AboutPage",
+      "@id": `${SITE_URL}/about/#webpage`,
+      url: `${SITE_URL}/about/`,
+      name: `${title} · Noctillio AI`,
+      description,
+      inLanguage: "en-US",
+      isPartOf: { "@id": WEBSITE_ID },
+      mainEntity: { "@id": ORGANIZATION_ID },
+    },
+    createBreadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "About", path: "/about/" },
+    ]),
+  ],
 };
 
 const openSourceReasons = [
@@ -60,6 +92,10 @@ const collaborateReasons = [
 export default function AboutPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(aboutJsonLd) }}
+      />
       <section className="pt-20 pb-16 sm:pt-28">
         <Container>
           <SectionHeading
